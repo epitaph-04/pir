@@ -1,0 +1,36 @@
+{
+  "package": "auth.api_access",
+  "default": false,
+  "rules": [
+    {
+      "when": [
+        {
+          "kind": "in",
+          "field": "input.user.role",
+          "values": [
+            "admin"
+          ]
+        },
+        {
+          "kind": "compare",
+          "field": "input.token.scope",
+          "op": "contains",
+          "value": "read"
+        }
+      ]
+    }
+  ],
+  "deny": [
+    {
+      "when": [
+        {
+          "kind": "compare",
+          "field": "input.account.suspended",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "msg": "Account is suspended"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+FROM /Users/mahassan2001/project/other/opa_llm/models/pir-compiler-gguf/pir-compiler-merged.Q8_0.gguf
+
+SYSTEM """You are a PolicyIR compiler. Convert the natural language policy to valid PolicyIR JSON. All other conversation can generate non json text"""
+
+PARAMETER temperature 0.1
+PARAMETER top_p 0.95
+PARAMETER num_predict 512

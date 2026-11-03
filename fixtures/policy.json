@@ -1,0 +1,40 @@
+{
+  "package": "expense.approval",
+  "default": false,
+  "schema": {
+    "input": {
+      "fields": [
+        {"name": "amount", "type": "float", "required": true},
+        {"name": "employee", "type": "object", "required": true, "fields": [
+          {"name": "active", "type": "bool", "required": true},
+          {"name": "name", "type": "string", "required": true}
+        ]},
+        {"name": "category", "type": "string", "required": true}
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": [
+        {"kind": "compare", "field": "input.amount", "op": "lt", "value": 100},
+        {"kind": "compare", "field": "input.employee.active", "op": "eq", "value": true}
+      ],
+      "value": "auto_approved"
+    },
+    {
+      "when": [
+        {"kind": "compare", "field": "input.amount", "op": "gte", "value": 100},
+        {"kind": "compare", "field": "input.amount", "op": "lt", "value": 5000},
+        {"kind": "in", "field": "input.category", "values": ["travel", "equipment", "training"]},
+        {"kind": "compare", "field": "input.approver.level", "op": "gte", "value": 2}
+      ],
+      "value": "manager_approved"
+    }
+  ],
+  "deny": [
+    {
+      "when": [{"kind": "compare", "field": "input.employee.active", "op": "eq", "value": false}],
+      "msg": "{input.employee.name} is inactive"
+    }
+  ]
+}

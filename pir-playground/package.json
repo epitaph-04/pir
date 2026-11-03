@@ -1,0 +1,20 @@
+{
+  "name": "pir-playground",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "start": "bun src/server.ts"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "node-llama-cpp": "^3.0.0",
+    "pino": "^10.4.0",
+    "pino-pretty": "^13.2.0",
+    "pir-wasm": "file:../pir/crates/pir-wasm/pkg"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.6.0"
+  }
+}

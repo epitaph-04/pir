@@ -1,0 +1,52 @@
+{
+  "model": "models/pir-compiler-0.6b-merged",
+  "test_file": "pir/training/data/test_cases_pir.jsonl",
+  "total": 200,
+  "json_valid": 193,
+  "json_valid_pct": 96.5,
+  "schema_valid": 193,
+  "schema_valid_pct": 96.5,
+  "kinds_valid": 193,
+  "kinds_valid_pct": 96.5,
+  "binary_valid": 188,
+  "package_match": 193,
+  "package_match_pct": 96.5,
+  "avg_similarity": 0.768,
+  "failures": [
+    {
+      "index": 13,
+      "package": "puppetry.touring",
+      "error": "Unterminated string starting at: line 1 column 1323 (char 1322)"
+    },
+    {
+      "index": 63,
+      "package": "immigration.work_permit",
+      "error": "Unterminated string starting at: line 1 column 2141 (char 2140)"
+    },
+    {
+      "index": 64,
+      "package": "carbon_market.offset",
+      "error": "Unterminated string starting at: line 1 column 910 (char 909)"
+    },
+    {
+      "index": 65,
+      "package": "carbon_market.trading",
+      "error": "Expecting value: line 1 column 181 (char 180)"
+    },
+    {
+      "index": 85,
+      "package": "art_auction.bidding",
+      "error": "Expecting ',' delimiter: line 1 column 269 (char 268)"
+    },
+    {
+      "index": 128,
+      "package": "pet_boarding.exercise",
+      "error": "Unterminated string starting at: line 1 column 1689 (char 1688)"
+    },
+    {
+      "index": 132,
+      "package": "vintage_vinyl.purchase",
+      "error": "Unterminated string starting at: line 1 column 1247 (char 1246)"
+    }
+  ]
+}
